@@ -1,38 +1,92 @@
-# BASUNDI TEA CAFE — POS & Cafe Management System
+Analyze my existing GitHub repository:
 
-A full-stack, commercial-grade Point of Sale (POS), Billing, Inventory, Staff & Analytics platform built with **Next.js App Router, React, TypeScript, Tailwind CSS, Zustand, Recharts, Zod, IndexedDB**, and a **Supabase PostgreSQL** schema with Row Level Security (RLS).
+https://github.com/satyajitgaikar-png/billing-system
 
-## Visual Identity
-- **Brand:** BASUNDI TEA CAFE
-- **Theme:** Black (`#080808`) + Liquid Orange (`#FF7900` / `#FF9A2E`) + Frosted Liquid Glassmorphism
-- **Printing:** Crisp black-on-white printer-friendly thermal receipts (`58mm`, `80mm`) and `A4` tax invoices, plus Kitchen Order Tickets (KOT).
+Your task is to completely rewrite the existing README.md into a professional, enterprise-quality GitHub project README.
 
-## Demo Accounts (Out-of-the-box Local Persistent Store)
-The app works immediately with zero external setup using a persistent server-side JSON database (`.data/basundi-db.json`) with `scrypt` password hashing and HMAC-signed `httpOnly` session cookies.
+Project name: BASUNDI TEA CAFE
 
-| Role    | Email                         | Password     | Access                                   |
-|---------|-------------------------------|--------------|------------------------------------------|
-| ADMIN   | `admin@basunditeacafe.in`     | `admin123`   | Full system, staff, settings, audit logs |
-| MANAGER | `manager@basunditeacafe.in`   | `manager123` | Orders, products, inventory, expenses, reports |
-| CASHIER | `cashier@basunditeacafe.in`   | `cashier123` | POS billing, own orders/payments, receipts |
+Brand identity:
+- Premium Black and Orange.
+- Liquid Glass UI.
+- Professional Cafe POS.
 
-## Running Locally
-```bash
-npm install
-npm run dev
-```
-Open `http://localhost:3000`.
+IMPORTANT: Inspect the actual source code, package.json, API routes, database migrations, authentication implementation and existing components before writing documentation.
 
-## Connecting Supabase PostgreSQL (Production)
-1. Create a new Supabase project.
-2. Run [`supabase/migrations/0001_initial_schema.sql`](supabase/migrations/0001_initial_schema.sql) in the SQL Editor (creates all 25 normalized tables with `NUMERIC` monetary columns, UUID keys, indexes, RLS policies, and the idempotent `deduct_inventory_for_order` RPC).
-3. Run [`supabase/seed.sql`](supabase/seed.sql) for initial categories, tables, expense categories, and settings.
-4. Copy `.env.example` to `.env.local` and fill in your Supabase keys and a strong `SESSION_SECRET`.
+Do not invent features or claim incomplete functionality is production-ready.
 
-## Core Architecture & Security Highlights
-- **Server-trusted pricing:** `POST /api/orders` never trusts client-submitted prices, discounts, or tax totals. Every line item is recalculated server-side from database records.
-- **Idempotency keys:** Prevents duplicate invoices and duplicate recipe-based inventory deductions during retries or offline sync.
-- **Online payment verification:** Unverified UPI/Card transactions remain `PENDING` until a gateway/UTR transaction reference is verified.
-- **Immutable financial records:** Orders, invoices, and payments use cancellation and controlled refund workflows instead of destructive deletes.
-- **Offline-first POS:** Menu catalog is cached in IndexedDB; orders created while offline are queued safely and synced automatically upon reconnection.
-- **RBAC enforcement:** Every API route enforces role checks server-side (`ADMIN`, `MANAGER`, `CASHIER`).
+README STRUCTURE:
+
+1. Professional project title and introduction.
+2. Project overview.
+3. Screenshots section with organized image placeholders.
+4. Features and functionality.
+5. POS billing capabilities.
+6. Product and inventory management.
+7. Orders and payment management.
+8. Customer and staff management.
+9. Email OTP authentication.
+10. Forgot password and recovery.
+11. Technology stack with badges.
+12. Architecture overview.
+13. Complete folder structure.
+14. Database schema overview.
+15. Installation instructions for Windows, macOS and Linux.
+16. Environment variable configuration.
+17. Supabase configuration.
+18. SMTP and email OTP configuration.
+19. Local development instructions.
+20. Production deployment instructions.
+21. Windows desktop application roadmap.
+22. Offline billing architecture.
+23. Security and permissions.
+24. Backup and recovery.
+25. Testing instructions.
+26. Known limitations.
+27. Production-readiness checklist.
+28. Future development roadmap.
+29. Contribution guidelines.
+30. MIT License information.
+
+DESIGN REQUIREMENTS:
+
+- Use professional GitHub Markdown.
+- Add suitable technology badges.
+- Add a clean table of contents.
+- Use concise technical explanations.
+- Add Mermaid architecture diagrams where useful.
+- Add clear code blocks for commands.
+- Keep the documentation easy to understand.
+- Use consistent BASUNDI TEA CAFE branding.
+
+CRITICAL CORRECTIONS:
+
+- Clearly distinguish local JSON storage from Supabase PostgreSQL.
+- Do not claim all business APIs use Supabase unless verified.
+- Explain the current authentication implementation accurately.
+- Never publish default administrator passwords.
+- Never include API keys, SMTP passwords or secrets.
+- Clearly distinguish implemented features from planned features.
+- Document actual setup commands from package.json.
+- Include database migration order.
+- Explain that SMTP must be configured separately.
+- Document actual offline limitations.
+- Never claim verified UPI payments without real payment verification.
+
+FINAL REQUIREMENTS:
+
+Create a complete replacement README.md.
+
+Preserve all existing source code and database records.
+
+Do not modify application functionality.
+
+Do not delete any existing project files.
+
+Validate all file paths and commands against the actual repository.
+
+Make the README suitable for a professional public GitHub repository.
+
+Commit the documentation change with message:
+
+docs: upgrade project README and documentation
